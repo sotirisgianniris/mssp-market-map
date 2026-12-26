@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080808">
+  <title>Security Market Map - Sotiris Gianniris</title>
+  <meta name="description" content="20,256 directory listings cut to 1,544 qualified managed security providers and 2,422 buying-committee contacts. Searchable.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./brand.css?v=portfolio-20261110">
+  <link rel="stylesheet" href="./project.css?v=editorial-layout-2">
+  <script src="./app.js?v=2" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.0/dist/d3-geo.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" defer></script>
+  <script src="./globe.js?v=monochrome-clean-1" defer></script>
+  <link rel="stylesheet" href="./covers.css?v=original-covers-1">
+</head>
+<body class="personal-page monochrome-site project-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="site-signature" href="https://sotirisgianniris.com/" aria-label="Sotiris Gianniris, landing">SG</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="https://sotirisgianniris.com/">landing</a><a href="https://sotirisgianniris.com/#about">me</a><a href="https://sotirisgianniris.com/#portfolio" aria-current="page">portfolio</a><a href="https://sotirisgianniris.com/#contact">contact</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="page-panel">
+      <header class="project-hero project-cover">
+        <img class="project-cover-image" src="./assets/market-infrastructure.jpg" srcset="./assets/market-infrastructure-800.jpg 800w, ./assets/market-infrastructure.jpg 1536w" sizes="(max-width: 700px) 100vw, 1440px" alt="" width="1536" height="1024" decoding="async" fetchpriority="high">
+        <p class="section-index">portfolio / 02 · tam build</p>
+        <h1>a market map of 1,544 security providers</h1>
+        <div class="project-intro">
+          <p class="project-lede">With the team at Relevance, we built a total addressable market map of managed security providers (MSSPs) for a client. We scraped 20,256 directory listings, then an AI gate checked each company's own website and kept the 1,544 that actually run managed security for clients. We mapped 2,422 buying-committee contacts at those companies.</p>
+          <div class="project-stack"><span>tool stack</span><ul class="stack" aria-label="Tool stack"><li>Python scrapers</li><li>Apify</li><li>Firecrawl</li><li>Clay</li><li>Prospeo</li><li>OpenAI</li><li>Cloudflare Workers</li></ul></div>
+        </div>
+      </header>
+
+      <dl class="project-stats">
+        <div><dt>listings scraped</dt><dd>20,256</dd></div>
+        <div><dt>unique companies</dt><dd>8,732</dd></div>
+        <div><dt>qualified</dt><dd>1,544</dd></div>
+        <div><dt>pass rate</dt><dd>17.7%</dd></div>
+        <div><dt>buyer contacts</dt><dd>2,422</dd></div>
+        <div><dt>directories</dt><dd>9</dd></div>
+      </dl>
+
+
+      <section class="project-block geography" aria-labelledby="geography-title">
+        <div class="block-head"><h2 id="geography-title">where the market is</h2><p>Qualified providers by country. Drag the globe to explore, or read the country breakdown below.</p></div>
+      <div class="globe-wrap">
+        <canvas id="globe" role="img" aria-label="Globe showing where the 1,544 qualified providers are, by country, with arcs from Athens"></canvas>
+        <div class="globe-tip" id="globe-tip" hidden></div>
+        <p class="globe-cap">1,544 providers across 71 countries · drag to spin</p>
+      </div>
+      </section>
+
+      <section class="project-block" aria-labelledby="funnel-title">
+        <div class="block-head"><h2 id="funnel-title">the funnel</h2><p>The compression is the product, not a shortfall.</p></div>
+        <ol class="funnel" id="funnel"></ol>
+      </section>
+
+      <section class="project-block" aria-labelledby="explore-title">
+        <div class="block-head"><h2 id="explore-title">market breakdown</h2><p id="note"></p></div>
+        <div class="split">
+          <div><h3 class="mini-title">by country</h3><ol class="bars compact" id="by-country"></ol></div>
+          <div><h3 class="mini-title">by core service</h3><ol class="bars compact" id="by-core"></ol></div>
+        </div>
+      </section>
+
+      <section class="project-block" aria-labelledby="src-title">
+        <div class="block-head"><h2 id="src-title">where they came from</h2><p>Same gate, five-fold difference in source quality.</p></div>
+        <ol class="bars" id="sources"></ol>
+      </section>
+
+      <section class="project-block" aria-labelledby="people-title">
+        <div class="block-head"><h2 id="people-title">the buying committee</h2><p>Every job title judged against company size and roster.</p></div>
+        <ol class="bars" id="roles"></ol>
+      </section>
+
+      <section class="project-block" aria-labelledby="method-title">
+        <div class="block-head"><h2 id="method-title">how it was built</h2></div>
+        <ol class="method">
+          <li><b>scrape</b><span>Nine directories scraped in full with Python scrapers, Apify and Firecrawl: 20,256 listings.</span></li>
+          <li><b>merge</b><span>De-duplicated, domains resolved, geography scoped: 8,732 unique companies.</span></li>
+          <li><b>gate</b><span>An AI rubric read each company's own site and LinkedIn: does it run managed security for clients? 1,544 passed.</span></li>
+          <li><b>tier + people</b><span>Survivors split into bullseye (pure play) and good, described on a fixed vocabulary, then 2,422 contacts judged into buying committees.</span></li>
+        </ol>
+        <p class="fine">This demo uses aggregate market and role counts. Built with the team at Relevance.</p>
+      </section>
+    </section>
+  </main>
+  <footer class="personal-footer"><span>© 2026 Sotiris Gianniris</span><a href="https://sotirisgianniris.com/#portfolio">back to portfolio</a></footer>
+</body>
+</html>
