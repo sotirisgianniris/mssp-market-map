@@ -1,0 +1,216 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "is_mssp": {
+      "type": "boolean",
+      "description": "Gate verdict: operates ongoing managed security delivery (SOC/MDR/IR) for external clients."
+    },
+    "tier": {
+      "type": "string",
+      "enum": [
+        "bullseye",
+        "good",
+        "disqualify"
+      ],
+      "description": "bullseye=true+pure_play; good=true+not pure_play; disqualify=false."
+    },
+    "pure_play": {
+      "type": "boolean",
+      "description": "Security-only company. Conservative default false."
+    },
+    "security_division": {
+      "type": "boolean",
+      "description": "True only when pure_play=false via a non-security parent."
+    },
+    "services": {
+      "type": "array",
+      "description": "All evidenced service tags from the 17-value registry, registry order.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "managed_detection_response",
+          "socaas",
+          "siem_management",
+          "endpoint_detection_response",
+          "extended_detection_response",
+          "network_security_monitoring",
+          "incident_response",
+          "vulnerability_management",
+          "cloud_security",
+          "compliance_management",
+          "endpoint_protection",
+          "firewall_management",
+          "identity_access_management",
+          "email_security",
+          "penetration_testing",
+          "security_awareness_training",
+          "threat_intelligence"
+        ]
+      }
+    },
+    "core_service": {
+      "type": "string",
+      "enum": [
+        "",
+        "managed_detection_response",
+        "socaas",
+        "siem_management",
+        "endpoint_detection_response",
+        "extended_detection_response",
+        "network_security_monitoring",
+        "incident_response",
+        "vulnerability_management",
+        "cloud_security",
+        "compliance_management",
+        "endpoint_protection",
+        "firewall_management",
+        "identity_access_management",
+        "email_security",
+        "penetration_testing",
+        "security_awareness_training",
+        "threat_intelligence"
+      ],
+      "description": "Dominant service; must appear in services; empty string on the false branch."
+    },
+    "delivery_model": {
+      "type": "string",
+      "enum": [
+        "",
+        "own_soc",
+        "partner_delivered",
+        "unclear"
+      ],
+      "description": "own_soc / partner_delivered / unclear; empty string on the false branch."
+    },
+    "ir_retainer": {
+      "type": "boolean",
+      "description": "Explicit IR-retainer language present."
+    },
+    "soc_24x7": {
+      "type": "boolean",
+      "description": "Explicit 24/7 operations claim present."
+    },
+    "compliance_orientation": {
+      "type": "string",
+      "enum": [
+        "",
+        "operational",
+        "balanced",
+        "compliance_led"
+      ],
+      "description": "operational / balanced / compliance_led; empty string on the false branch."
+    },
+    "client_count_claim": {
+      "type": "string",
+      "description": "Stated client count as digits with optional trailing +, e.g. '200+' or '85'. Empty string if none."
+    },
+    "customer_size_served": {
+      "type": "array",
+      "description": "Stated end-client size bands.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "startups",
+          "smb",
+          "mid_market",
+          "enterprise"
+        ]
+      }
+    },
+    "industries_served": {
+      "type": "array",
+      "description": "1-3 verticals, or ['horizontal'] alone; empty array on the false branch.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "defense_aerospace",
+          "education",
+          "energy_utilities",
+          "financial_services",
+          "government_public_sector",
+          "healthcare",
+          "hospitality",
+          "legal",
+          "manufacturing",
+          "nonprofit",
+          "retail_ecommerce",
+          "technology",
+          "telecommunications",
+          "horizontal"
+        ]
+      }
+    },
+    "platforms": {
+      "type": "array",
+      "description": "Third-party named security tools, snake_case, alphabetical.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "certifications": {
+      "type": "array",
+      "description": "Certifications the company holds.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "iso27001",
+          "soc2",
+          "crest",
+          "cyber_essentials",
+          "cyber_essentials_plus",
+          "ncsc_assured",
+          "passi"
+        ]
+      }
+    },
+    "locations_served": {
+      "type": "string",
+      "description": "Explicit coverage in Title Case English, comma-separated; empty string if unstated."
+    },
+    "web_evidence_status": {
+      "type": "string",
+      "enum": [
+        "valid",
+        "mismatched_entity",
+        "blocked_or_empty",
+        "missing"
+      ],
+      "description": "Step-0 scrape-coherence result."
+    },
+    "classification_confidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "description": "Confidence per doctrine, including forced downgrades."
+    },
+    "reasoning_short": {
+      "type": "string",
+      "description": "One English sentence, 12-25 words, max 220 chars, citing specific evidence."
+    }
+  },
+  "required": [
+    "is_mssp",
+    "tier",
+    "pure_play",
+    "security_division",
+    "services",
+    "core_service",
+    "delivery_model",
+    "ir_retainer",
+    "soc_24x7",
+    "compliance_orientation",
+    "client_count_claim",
+    "customer_size_served",
+    "industries_served",
+    "platforms",
+    "certifications",
+    "locations_served",
+    "web_evidence_status",
+    "classification_confidence",
+    "reasoning_short"
+  ]
+}

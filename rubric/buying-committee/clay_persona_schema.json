@@ -1,0 +1,79 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "roster_confidence",
+    "champion_absent",
+    "people"
+  ],
+  "properties": {
+    "roster_confidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "champion_absent": {
+      "type": "boolean"
+    },
+    "people": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "keep",
+          "committee_role",
+          "is_champion",
+          "icp_match",
+          "outreach_priority",
+          "reasoning_short"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Exact input title string, unmodified."
+          },
+          "keep": {
+            "type": "boolean"
+          },
+          "committee_role": {
+            "type": "string",
+            "enum": [
+              "",
+              "economic_buyer",
+              "technical_evaluator",
+              "end_user",
+              "finance_procurement"
+            ]
+          },
+          "is_champion": {
+            "type": "boolean"
+          },
+          "icp_match": {
+            "type": "string",
+            "enum": [
+              "",
+              "within_icp",
+              "fallback_icp"
+            ]
+          },
+          "outreach_priority": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "1..N dense across kept titles; 0 when keep=false."
+          },
+          "reasoning_short": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "One sentence citing the size band, presence rule, or cut category applied."
+          }
+        }
+      }
+    }
+  }
+}
